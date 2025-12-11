@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Controle de Visitas</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #1e1e1e;
+            color: white;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: #2c2c2c;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #000;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 6px;
+            border: none;
+        }
+
+        button {
+            background: #4CAF50;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #444;
+        }
+
+        .fora {
+            background: #b30000;
+            color: white;
+        }
+
+        .ok {
+            background: #006600;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Controle de Visitas</h1>
+
+<div class="container">
+    <label>Nomes (separados por espaço)</label>
+    <input id="nomes" type="text" placeholder="ex: andy pedro">
+
+    <label>Visitas feitas</label>
+    <input id="feitas" type="text" placeholder="ex: 3 5">
+
+    <label>Visitas que deveriam ser feitas</label>
+    <input id="dever" type="text" placeholder="ex: 3 6">
+
+    <button onclick="gerarTabela()">Gerar Tabela</button>
+
+    <table id="resultado"></table>
+</div>
+
+<script>
+function gerarTabela() {
+    let nomes = document.getElementById("nomes").value.split(" ");
+    let feitas = document.getElementById("feitas").value.split(" ");
+    let dever = document.getElementById("dever").value.split(" ");
+
+    let tabela = `
+        <tr>
+            <th>Nome</th>
+            <th>Visitas</th>
+            <th>Status</th>
+        </tr>
+    `;
+
+    for (let i = 0; i < nomes.length; i++) {
+        let status = (feitas[i] === dever[i]) ? "OK" : "Fora de rotina";
+        let classe = (status === "OK") ? "ok" : "fora";
+
+        tabela += `
+            <tr class="${classe}">
+                <td>${nomes[i]}</td>
+                <td>${feitas[i]}/${dever[i]}</td>
+                <td>${status}</td>
+            </tr>
+        `;
+    }
+
+    document.getElementById("resultado").innerHTML = tabela;
+}
+</script>
+
+</body>
+</html>
